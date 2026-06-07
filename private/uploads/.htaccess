@@ -1,0 +1,5 @@
+# KEAMANAN: Blokir semua akses langsung ke direktori ini
+# File hanya dapat diakses melalui controllers/download.php
+
+Order Deny,Allow
+Deny from all

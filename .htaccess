@@ -1,0 +1,51 @@
+# ============================================================
+# .htaccess Utama — ContractMgmt
+# Apache Security Configuration
+# ============================================================
+
+Options -Indexes -ExecCGI
+ServerSignature Off
+
+# Blokir akses ke file sensitif
+<FilesMatch "\.(sql|log|env|ini|sh|htpasswd|bak|old)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Blokir akses ke direktori config/ langsung
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS (aktifkan jika sudah ada SSL)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Blokir akses langsung ke config/ dan private/
+    RewriteRule ^config/   - [F,L]
+    RewriteRule ^private/  - [F,L]
+    RewriteRule ^logs/     - [F,L]
+    RewriteRule ^database/ - [F,L]
+</IfModule>
+
+# Security Headers (tambahan dari PHP)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+# Batasi metode HTTP
+<LimitExcept GET POST>
+    Deny from all
+</LimitExcept>
+
+# PHP settings
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag expose_php off
+    php_value session.cookie_httponly 1
+    php_value session.use_strict_mode 1
+    php_value session.cookie_samesite Strict
+</IfModule>

@@ -1,0 +1,54 @@
+/* ============================================================
+   ContractMgmt — Custom Stylesheet
+   ============================================================ */
+
+/* Typography */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+  background-color: #f4f6fb;
+}
+
+/* Navbar */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.navbar-brand { font-size: 1.1rem; letter-spacing: -.3px; }
+
+/* Cards */
+.card { border-radius: .6rem; }
+.card-header { border-radius: .6rem .6rem 0 0 !important; }
+
+/* Tables */
+.table th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.table td { vertical-align: middle; }
+
+/* Login page */
+.login-icon i { filter: drop-shadow(0 4px 8px rgba(13,110,253,.3)); }
+
+/* Badges */
+.badge { font-size: .72rem; font-weight: 500; }
+
+/* Buttons */
+.btn { border-radius: .4rem; font-size: .875rem; }
+.btn-xs { font-size: .7rem; padding: .1rem .35rem; }
+
+/* Alerts */
+.alert-sm { font-size: .85rem; }
+
+/* Sidebar info */
+.info-sidebar li { font-size: .85rem; }
+
+/* Responsive table */
+@media (max-width: 576px) {
+  .table-responsive { font-size: .78rem; }
+}
+
+/* Spinner animation */
+.spinner-border-sm { width: .9rem; height: .9rem; }
+
+/* Footer */
+footer { font-size: .8rem; }
+
+/* Audit log code */
+code { font-size: .78rem; background: #f0f4ff; padding: .1em .4em; border-radius: .25rem; color: #4f46e5; }
